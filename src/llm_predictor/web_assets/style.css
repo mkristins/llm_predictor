@@ -1,0 +1,292 @@
+:root {
+  color-scheme: light;
+  --page: #f7f6fb;
+  --paper: #fff;
+  --ink: #23203a;
+  --muted: #625e76;
+  --line: #e5e0ef;
+  --purple: #542cc4;
+  --purple-deep: #412098;
+  --lavender: #eee8ff;
+  font-family: Inter, Aptos, "Segoe UI", "Ubuntu Sans", sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--page);
+}
+
+.shell {
+  width: min(100% - 3rem, 67.5rem);
+  margin-inline: auto;
+}
+
+main {
+  padding-block: clamp(1rem, 5vw, 3rem) 3rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--paper);
+  box-shadow: 0 4px 12px #23123a06;
+}
+
+.editor-label {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: fit-content;
+  cursor: text;
+}
+
+.editor-label strong {
+  display: block;
+  font-size: 1.23rem;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.editor-label small {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.editor-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: .73rem;
+  background: var(--lavender);
+  color: var(--purple);
+}
+
+.text-icon::before {
+  width: 1rem;
+  height: .85rem;
+  background: repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 6px);
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 70% 60%, 70% 100%, 0 100%);
+  content: "";
+}
+
+.bit-icon::before {
+  width: 5px;
+  height: 5px;
+  margin: -7px 7px 0 0;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 7px 0 #9c79e9, 0 7px #9c79e9, 7px 7px currentColor;
+  content: "";
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 13.25rem;
+  flex: 1;
+  padding: 1rem;
+  resize: vertical;
+  border: 1px solid #e2ddeb;
+  border-radius: .7rem;
+  background: #faf9fd;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+textarea::placeholder {
+  color: #706a82;
+}
+
+.bit-field {
+  font-family: "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+textarea:focus {
+  outline: 2px solid #885deb;
+  outline-offset: -1px;
+  background: #fff;
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding: .52rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .58rem;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms, border-color 140ms;
+}
+
+.button-primary {
+  background: var(--purple);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--purple-deep);
+}
+
+.button-secondary {
+  border-color: #e3d9fa;
+  background: #f5f0ff;
+  color: var(--purple-deep);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #ede3ff;
+}
+
+.button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline: 2px solid #7649db;
+  outline-offset: 3px;
+}
+
+.copy-icon {
+  position: relative;
+  width: .68rem;
+  height: .75rem;
+  margin: .14rem .12rem 0 0;
+  border: 1.5px solid currentColor;
+  border-radius: .14rem;
+}
+
+.copy-icon::before {
+  position: absolute;
+  inset: -.3rem -.3rem .13rem .13rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-radius: .14rem;
+  content: "";
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem 1.3rem;
+  margin-top: 1.15rem;
+  padding: .95rem 1.3rem;
+  border: 1px solid #e4dafa;
+  border-radius: 1rem;
+  background: #f0ebfb;
+}
+
+.metric-label {
+  display: block;
+  font-size: 1rem;
+}
+
+.metric-detail {
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .89rem;
+}
+
+.metric-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  width: min(100%, 24rem);
+  margin: 0;
+  text-align: center;
+}
+
+.metric-values > div {
+  padding: .45rem .25rem;
+  border: 1px solid #e4dafa;
+  border-radius: .58rem;
+  background: #f9f6ff;
+}
+
+.metric-values dt {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.metric-values dd {
+  margin: .15rem 0 0;
+  color: var(--purple-deep);
+  font-size: clamp(1.14rem, 2.2vw, 1.45rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.status {
+  margin: .9rem 0 0;
+  padding-inline: .2rem;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.status[data-error="true"] {
+  color: #a0243a;
+}
+
+@media (max-width: 44rem) {
+  .shell {
+    width: calc(100% - 2rem);
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: .85rem;
+  }
+
+  .editor {
+    padding: 1rem;
+  }
+
+  textarea {
+    min-height: 9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

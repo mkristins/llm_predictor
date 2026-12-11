@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6fb">
+    <title>Text compression · LLM Predictor</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="workspace">
+        <form class="editor" id="encode-form">
+          <label class="editor-label" for="text">
+            <span class="editor-icon text-icon" aria-hidden="true"></span>
+            <span><strong>Encode</strong><small>Plain text</small></span>
+          </label>
+          <textarea id="text" rows="8" placeholder="Type or paste text here…"></textarea>
+          <div class="editor-actions">
+            <button type="submit" class="button button-primary" id="encode-button">Encode text</button>
+          </div>
+        </form>
+
+        <form class="editor" id="decode-form">
+          <label class="editor-label" for="bits">
+            <span class="editor-icon bit-icon" aria-hidden="true"></span>
+            <span><strong>Decode</strong><small>Bitstream</small></span>
+          </label>
+          <textarea id="bits" class="bit-field" rows="8" spellcheck="false"
+                    autocapitalize="off" placeholder="Paste 0s and 1s here…"></textarea>
+          <div class="editor-actions">
+            <button type="submit" class="button button-primary" id="decode-button">Decode bits</button>
+            <button type="button" class="button button-secondary" id="copy-button" disabled>
+              <span class="copy-icon" aria-hidden="true"></span>Copy bits
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="metrics" role="status">
+        <div>
+          <strong class="metric-label">Compression ratio</strong>
+          <div id="size-detail" class="metric-detail">Original bytes ÷ compressed bytes</div>
+        </div>
+        <dl class="metric-values">
+          <div>
+            <dt>Our</dt>
+            <dd id="ratio">—</dd>
+          </div>
+          <div>
+            <dt>LZ77</dt>
+            <dd id="lz77-ratio">—</dd>
+          </div>
+          <div>
+            <dt>gzip</dt>
+            <dd id="gzip-ratio">—</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </main>
+  </body>
+</html>
